@@ -1,0 +1,34 @@
+package forohub.forohub.model;
+
+import forohub.forohub.configuration.auditor.Auditable;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.HashSet;
+import java.util.Set;
+
+
+@Entity(name = "courses")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Course extends Auditable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    private String category;
+
+    // Relación con topics
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Topic> topics = new HashSet<>();
+
+    public Course(String name){
+        this.name = name;
+    }
+}

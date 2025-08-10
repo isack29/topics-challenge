@@ -1,0 +1,21 @@
+# ===============================
+# Configuración de la Base de Datos
+# ===============================
+spring.datasource.url=jdbc:postgresql://localhost:5432/proyecto
+spring.datasource.username=postgres
+spring.datasource.password=123456
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# ===============================
+# Configuración de JPA / Hibernate
+# ===============================
+spring.jpa.hibernate.ddl-auto=create
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+jwt.secret=SecretKeyToGenJWTs
+jwt.access-token-expiration-minutes=15
+jwt.refresh-token-expiration-days=14
+# logging temporal para depuración
+logging.level.org.springframework.security=DEBUG
+logging.level.org.springframework.web=INFO

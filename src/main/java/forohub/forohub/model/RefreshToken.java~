@@ -1,0 +1,4 @@
+package forohub.forohub.model;
+
+public class RefreshToken {
+}
